@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>perspektif — Rancangan Awal Platform Social-News</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>perspektif</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<style>:root{--background:#f7f7f5;--foreground:#1c1c1a;--card:#fff;--content:#f0f0ed;--border:#e2e2dd;--primary:#1f4fd1;--primary-foreground:#fff;--muted-foreground:#66665f;--placeholder:#99998f;--link:#1f4fd1;--success:#15803d;--warning:#b45309;--error:#c62828;--chart-1:#2563eb;--chart-2:#059669;--chart-3:#7c3aed;--chart-4:#d97706;--chart-5:#db2777}[hidden]{display:none!important}
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .line-clamp-2 {
@@ -20,9 +18,9 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-  </style>
-</head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  </style></head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+<div id="pub">
   <!-- Notice Banner -->
   <div class="bg-[var(--card)] border-b border-[var(--border)] px-4 py-2 text-xs text-[var(--muted-foreground)]">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -30,7 +28,7 @@
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30">
           Rancangan Kotor (Prototipe)
         </span>
-        <span>Ini gambaran awal interaktif <strong>perspektif</strong> — semua data hanya contoh dan tersimpan sementara di halaman ini.</span>
+        <span>Ini gambaran awal interaktif <strong>perspektif</strong> — sebagian fitur masih contoh. <a href="#admin" class="underline">Panel redaksi</a></span>
       </div>
       <div class="flex items-center gap-2">
         <button id="toggleWireframeBtn" type="button" onclick="toggleWireframe()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-[var(--foreground)] text-xs font-medium transition">
@@ -262,7 +260,7 @@
             <span class="text-[var(--muted-foreground)]">Jenis Kiriman</span>
             <select id="postType" class="w-full h-9 px-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
               <option value="opini">Opini / Postingan</option>
-              <option value="berita">Berita Ringkas</option>
+              
             </select>
           </label>
           <label class="space-y-1 text-xs">
@@ -287,7 +285,7 @@
             class="w-full p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 resize-none"></textarea>
         </label>
         <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-          <span class="text-xs text-[var(--muted-foreground)]">Akan tampil langsung di Beranda (simulasi).</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Tulisan warga berbentuk opini.</span>
           <div class="flex gap-2">
             <button type="button" onclick="closeComposer()" class="h-9 px-3 rounded-full border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)]">Batal</button>
             <button type="submit" class="h-9 px-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">Terbitkan</button>
@@ -300,7 +298,165 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg"></div>
 
-  <script>
+  </div><div id="adm" hidden>
+  <!-- Prototype Notice Bar -->
+  <div class="bg-[var(--card)] border-b border-[var(--border)] px-4 py-2 text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full font-medium bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30">
+          Rancangan Dashboard Admin
+        </span>
+        <span>Halaman khusus <strong>Admin / Redaksi</strong> — tidak bisa dilihat pengunjung biasa. Statistik, moderasi, pengguna, dan pengaturan masih contoh.</span>
+      </div>
+      <span class="text-[var(--muted-foreground)] font-mono"><a href="#">Kembali ke situs</a></span>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-[600px]">
+    <!-- Sidebar (Desktop) -->
+    <aside class="hidden md:flex md:w-60 shrink-0 flex-col justify-between bg-[var(--card)] border-r border-[var(--border)] p-4 gap-6">
+      <div class="space-y-5">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 px-1">
+          <span class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] inline-flex items-center justify-center font-bold text-sm">p.</span>
+          <div>
+            <div class="text-base font-extrabold tracking-tight leading-none">perspektif<span class="text-[var(--warning)]">.</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Panel Redaksi</div>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <button type="button" onclick="openEditor()" class="w-full h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"></path></svg>
+          <span>Tulis Berita Baru</span>
+        </button>
+
+        <!-- Nav -->
+        <nav class="space-y-1 text-sm" aria-label="Menu dashboard">
+          <button data-tab="overview" onclick="setTab('overview')" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            <span>Ringkasan</span>
+          </button>
+          <button data-tab="articles" onclick="setTab('articles')" class="tab-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <span>Artikel & Berita</span>
+            </span>
+            <span id="badgeArticles" class="text-xs px-1.5 py-0.5 rounded-full bg-[var(--content)] font-mono">0</span>
+          </button>
+          <button data-tab="moderation" onclick="setTab('moderation')" class="tab-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Moderasi</span>
+            </span>
+            <span id="badgeReports" class="text-xs px-1.5 py-0.5 rounded-full bg-[var(--error)]/15 text-[var(--error)] font-mono font-semibold">0</span>
+          </button>
+          <button data-tab="users" onclick="setTab('users')" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Pengguna</span>
+          </button>
+          <button data-tab="settings" onclick="setTab('settings')" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Admin Profile -->
+      <div class="pt-4 border-t border-[var(--border)] flex items-center gap-2.5 text-xs">
+        <span class="w-8 h-8 rounded-full bg-[var(--chart-1)]/20 text-[var(--chart-1)] font-bold inline-flex items-center justify-center shrink-0">AD</span>
+        <div class="min-w-0">
+          <div class="font-semibold truncate text-[var(--foreground)]">Admin Utama</div>
+          <div class="text-[var(--muted-foreground)] truncate">admin@perspektif.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Header & Tabs -->
+    <div class="md:hidden bg-[var(--card)] border-b border-[var(--border)] px-4 pt-3 pb-2 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] inline-flex items-center justify-center font-bold text-xs">p.</span>
+          <span class="font-extrabold text-base">perspektif<span class="text-[var(--warning)]">.</span> <span class="text-xs font-medium text-[var(--muted-foreground)]">Admin</span></span>
+        </div>
+        <button type="button" onclick="openEditor()" class="h-8 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ Berita</button>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1 text-xs">
+        <button data-tab="overview" onclick="setTab('overview')" class="tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium">Ringkasan</button>
+        <button data-tab="articles" onclick="setTab('articles')" class="tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium">Artikel</button>
+        <button data-tab="moderation" onclick="setTab('moderation')" class="tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium">Moderasi</button>
+        <button data-tab="users" onclick="setTab('users')" class="tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium">Pengguna</button>
+        <button data-tab="settings" onclick="setTab('settings')" class="tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium">Pengaturan</button>
+      </div>
+    </div>
+
+    <!-- Main Panel -->
+    <main class="flex-1 p-4 sm:p-6 space-y-5 min-w-0">
+      <div id="panelHeader" class="flex flex-wrap items-center justify-between gap-3"></div>
+      <div id="panelBody" class="space-y-5"></div>
+    </main>
+  </div>
+
+  <!-- Article Editor Modal -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="w-full max-w-xl bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <h3 class="text-sm font-bold">Editor Berita Baru</h3>
+        <button type="button" onclick="closeEditor()" class="p-1 rounded-md text-[var(--muted-foreground)] hover:bg-[var(--content)]" aria-label="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form onsubmit="saveArticle(event)" class="p-4 space-y-3">
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Judul Berita</span>
+          <input id="edTitle" type="text" required placeholder="Misal: Pemerintah Umumkan Insentif Digital untuk UMKM 2027"
+            class="w-full h-9 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">Kategori</span>
+            <select id="edCategory" class="w-full h-9 px-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+              <option>Nasional</option>
+              <option>Ekonomi</option>
+              <option>Teknologi</option>
+              <option>Opini</option>
+              <option>Gaya Hidup</option>
+            </select>
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">Status</span>
+            <select id="edStatus" class="w-full h-9 px-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+              <option value="Terbit">Langsung Terbit</option>
+              <option value="Draf">Simpan sebagai Draf</option>
+            </select>
+          </label>
+        </div>
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Ringkasan Singkat (muncul di kartu Beranda)</span>
+          <textarea id="edExcerpt" rows="2" placeholder="1–2 kalimat inti berita..."
+            class="w-full p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 resize-none"></textarea>
+        </label>
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Isi Artikel</span>
+          <textarea id="edContent" rows="4" placeholder="Tulis isi lengkap berita di sini..."
+            class="w-full p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 resize-none"></textarea>
+        </label>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <span class="text-xs text-[var(--muted-foreground)]">Nanti langsung tersimpan ke tabel <code>posts</code> di Supabase.</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeEditor()" class="h-9 px-3 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)]">Batal</button>
+            <button type="submit" class="h-9 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="aToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg"></div>
+
+  </div>
+<script>
     const categories = ['Semua', 'Nasional', 'Ekonomi', 'Teknologi', 'Opini', 'Gaya Hidup'];
 
     const state = {
@@ -986,6 +1142,653 @@
     }
 
     render();
-  </script>
-</body>
-</html>
+  </script><script>
+    const adm = {
+      tab: 'overview',
+      articleFilter: 'Semua',
+      articleSearch: '',
+      selectedDay: 6,
+      traffic: [
+        { day: 'Sen', views: 1240, signups: 14 },
+        { day: 'Sel', views: 1680, signups: 22 },
+        { day: 'Rab', views: 1490, signups: 18 },
+        { day: 'Kam', views: 2150, signups: 31 },
+        { day: 'Jum', views: 2640, signups: 39 },
+        { day: 'Sab', views: 2380, signups: 28 },
+        { day: 'Min', views: 3120, signups: 46 }
+      ],
+      articles: [
+        { id: 1, title: 'DJP Tegaskan Penyanderaan Penunggak Pajak Adalah Langkah Terakhir', category: 'Nasional', author: 'Redaksi', status: 'Terbit', views: 4820, comments: 28, date: '22 Des 2026' },
+        { id: 2, title: 'UMKM Digital Mulai Beralih dari Diskon Besar ke Komunitas Pelanggan', category: 'Ekonomi', author: 'Redaksi', status: 'Terbit', views: 1930, comments: 14, date: '21 Des 2026' },
+        { id: 3, title: 'Tren Kerja Hybrid 2026: Kafe Tenang dan Ruang Baca Kembali Ramai', category: 'Gaya Hidup', author: 'Dina Aulia', status: 'Terbit', views: 1120, comments: 9, date: '20 Des 2026' },
+        { id: 4, title: 'Panduan Awal Membangun Web Berita Gratis dengan Cloud Modern', category: 'Teknologi', author: 'Bagas S.', status: 'Menunggu Review', views: 0, comments: 0, date: '22 Des 2026' },
+        { id: 5, title: 'Mengapa Cek Fakta Sebelum Sebar Berita Jadi Kebiasaan Baru', category: 'Opini', author: 'Redaksi', status: 'Draf', views: 0, comments: 0, date: '22 Des 2026' }
+      ],
+      reports: [
+        { id: 'r1', type: 'Komentar', reason: 'Spam promosi link judi/pinjol', target: '"Cek link cuan cepat ini..." pada artikel DJP', reporter: '@rakanugraha', time: '25 mnt lalu', status: 'pending' },
+        { id: 'r2', type: 'Opini Warga', reason: 'Klaim belum terverifikasi', target: 'Postingan "Bunga bank bakal naik 2x bulan depan"', reporter: '@dina.ekonomi', time: '2 jam lalu', status: 'pending' },
+        { id: 'r3', type: 'Akun', reason: 'Bahasa kasar berulang di komentar', target: 'Akun @anonim_992', reporter: '@nadiaputri', time: '5 jam lalu', status: 'pending' }
+      ],
+      users: [
+        { id: 'u1', name: 'Raka Nugraha', handle: '@rakanugraha', email: 'raka@mail.com', role: 'Kontributor', score: 1420, status: 'Aktif' },
+        { id: 'u2', name: 'Dina Aulia', handle: '@dina.ekonomi', email: 'dina@mail.com', role: 'Editor', score: 980, status: 'Aktif' },
+        { id: 'u3', name: 'Bagas S.', handle: '@bagastech', email: 'bagas@mail.com', role: 'Kontributor', score: 745, status: 'Aktif' },
+        { id: 'u4', name: 'Nadia Putri', handle: '@nadiaputri', email: 'nadia@mail.com', role: 'Pembaca', score: 310, status: 'Aktif' },
+        { id: 'u5', name: 'Akun Anonim', handle: '@anonim_992', email: 'anon992@mail.com', role: 'Pembaca', score: -20, status: 'Dibatasi' }
+      ],
+      site: {
+        name: 'perspektif.',
+        tagline: 'Baca Berita, Bagikan Sudut Pandang',
+        allowComments: true,
+        requireReview: true,
+        openSignup: true
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function aToast(msg) {
+      const el = document.getElementById('aToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function setTab(tab) {
+      adm.tab = tab;
+      aRender();
+    }
+
+    function openEditor() {
+      document.getElementById('editorModal').classList.remove('hidden');
+      document.getElementById('edTitle').focus();
+    }
+
+    function closeEditor() {
+      document.getElementById('editorModal').classList.add('hidden');
+    }
+
+
+
+
+    function resolveReport(id, action) {
+      const r = adm.reports.find(x => x.id === id);
+      if (!r) return;
+      r.status = action;
+      aToast(action === 'removed' ? 'Konten dihapus & laporan ditutup.' : 'Laporan diabaikan.');
+      aRender();
+    }
+
+    function toggleUserStatus(id) {
+      const u = adm.users.find(x => x.id === id);
+      if (!u) return;
+      u.status = u.status === 'Aktif' ? 'Dibatasi' : 'Aktif';
+      aToast(`${u.handle} sekarang berstatus ${u.status}`);
+      aRender();
+    }
+
+    function changeUserRole(id, role) {
+      const u = adm.users.find(x => x.id === id);
+      if (!u) return;
+      u.role = role;
+      aToast(`Peran ${u.handle} diubah ke ${role}`);
+      aRender();
+    }
+
+    function toggleSetting(key) {
+      adm.site[key] = !adm.site[key];
+      aToast('Pengaturan diperbarui (simulasi).');
+      aRender();
+    }
+
+    function selectDay(idx) {
+      adm.selectedDay = idx;
+      aRender();
+    }
+
+    function statusBadge(status) {
+      if (status === 'Terbit' || status === 'Aktif') {
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)]">${status}</span>`;
+      }
+      if (status === 'Menunggu Review') {
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)]">${status}</span>`;
+      }
+      if (status === 'Dibatasi') {
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">${status}</span>`;
+      }
+      return `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">${status}</span>`;
+    }
+
+    function renderOverview() {
+      const published = adm.articles.filter(a => a.status === 'Terbit').length;
+      const pendingMod = adm.reports.filter(r => r.status === 'pending').length;
+      const totalViews = adm.traffic.reduce((s, d) => s + d.views, 0);
+      const maxViews = Math.max(...adm.traffic.map(d => d.views));
+      const sel = adm.traffic[adm.selectedDay];
+
+      return `
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Pembaca (7 hari)</div>
+            <div class="text-2xl font-extrabold tabular-nums">${totalViews.toLocaleString('id-ID')}</div>
+            <div class="text-xs text-[var(--success)] font-medium">▲ +18% dibanding pekan lalu</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Artikel Terbit</div>
+            <div class="text-2xl font-extrabold tabular-nums">${published}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${adm.articles.length - published} draf / review</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Pengguna Terdaftar</div>
+            <div class="text-2xl font-extrabold tabular-nums">1.284</div>
+            <div class="text-xs text-[var(--success)] font-medium">▲ +198 akun pekan ini</div>
+          </div>
+          <button type="button" onclick="setTab('moderation')" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--error)]/50 rounded-xl p-4 space-y-1 transition">
+            <div class="text-xs text-[var(--muted-foreground)]">Perlu Moderasi</div>
+            <div class="text-2xl font-extrabold tabular-nums ${pendingMod ? 'text-[var(--error)]' : 'text-[var(--success)]'}">${pendingMod}</div>
+            <div class="text-xs text-[var(--link)] font-medium">Lihat antrean →</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Traffic Chart -->
+          <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold">Kunjungan 7 Hari Terakhir</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Klik batang hari untuk melihat detail angka.</p>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
+                <strong>${sel.day}:</strong> ${sel.views.toLocaleString('id-ID')} baca • +${sel.signups} akun
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 420 175" class="w-full min-w-[300px] h-44" role="img" aria-label="Grafik kunjungan 7 hari">
+                <!-- Baseline -->
+                <line x1="16" y1="142" x2="404" y2="142" stroke="var(--border)" stroke-width="1" />
+                ${adm.traffic.map((d, i) => {
+                  const barW = 34;
+                  const gap = 22;
+                  const x = 24 + i * (barW + gap);
+                  const h = Math.max(12, Math.round((d.views / maxViews) * 112));
+                  const y = 142 - h;
+                  const isSel = i === adm.selectedDay;
+                  return `
+                    <g onclick="selectDay(${i})" style="cursor:pointer;">
+                      <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6"
+                        fill="${isSel ? 'var(--primary)' : 'var(--chart-1)'}"
+                        opacity="${isSel ? '1' : '0.45'}" />
+                      <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="12" fill="var(--foreground)" font-weight="${isSel ? '700' : '400'}">${(d.views / 1000).toFixed(1)}k</text>
+                      <text x="${x + barW / 2}" y="162" text-anchor="middle" font-size="12" fill="${isSel ? 'var(--foreground)' : 'var(--muted-foreground)'}" font-weight="${isSel ? '700' : '400'}">${d.day}</text>
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <!-- Free Tier Meter -->
+          <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">Pantauan Kuota Gratis</h2>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Rp0 / bln</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium">Vercel Transfer Data</span>
+                  <span class="text-[var(--muted-foreground)] font-mono">12 GB / 100 GB</span>
+                </div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--chart-1)]" style="width: 12%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium">Supabase Database</span>
+                  <span class="text-[var(--muted-foreground)] font-mono">68 MB / 500 MB</span>
+                </div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 14%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium">Supabase Simpan Foto</span>
+                  <span class="text-[var(--muted-foreground)] font-mono">240 MB / 1 GB</span>
+                </div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--chart-3)]" style="width: 24%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium">Pengguna Aktif Bulanan</span>
+                  <span class="text-[var(--muted-foreground)] font-mono">1.284 / 50.000</span>
+                </div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--success)]" style="width: 4%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              Kalau bar sudah mendekati <strong>80%</strong>, barulah saatnya pikirkan optimasi atau upgrade paket.
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Articles Preview -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+            <h2 class="text-sm font-bold">Artikel Terbaru</h2>
+            <button type="button" onclick="setTab('articles')" class="text-xs font-medium text-[var(--link)] hover:underline">Kelola semua →</button>
+          </div>
+          <div class="divide-y divide-[var(--border)]">
+            ${adm.articles.slice(0, 3).map(a => `
+              <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="min-w-0 flex-1">
+                  <div class="font-semibold text-[var(--foreground)] truncate">${escapeHtml(a.title)}</div>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(a.category)} • ${escapeHtml(a.author)} • ${escapeHtml(a.date)}</div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-[var(--muted-foreground)] font-mono">${a.views.toLocaleString('id-ID')} baca</span>
+                  ${statusBadge(a.status)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArticles() {
+      const filters = ['Semua', 'Terbit', 'Menunggu Review', 'Draf'];
+      let list = [...adm.articles];
+      if (adm.articleFilter !== 'Semua') list = list.filter(a => a.status === adm.articleFilter);
+      if (adm.articleSearch) {
+        const q = adm.articleSearch.toLowerCase();
+        list = list.filter(a => a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.author.toLowerCase().includes(q));
+      }
+
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              ${filters.map(f => `
+                <button type="button" onclick="adm.articleFilter='${f}'; aRender();" class="px-3 py-1.5 rounded-full font-medium border transition ${adm.articleFilter === f ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'}">${f}</button>
+              `).join('')}
+            </div>
+            <input type="search" value="${escapeHtml(adm.articleSearch)}" oninput="cari(this.value)" placeholder="Cari judul atau penulis..."
+              class="h-9 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs w-full sm:w-56 text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[560px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2.5 pr-3 font-semibold">Judul</th>
+                  <th class="py-2.5 px-2 font-semibold">Kategori</th>
+                  <th class="py-2.5 px-2 font-semibold">Penulis</th>
+                  <th class="py-2.5 px-2 font-semibold">Status</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Pembaca</th>
+                  <th class="py-2.5 pl-2 font-semibold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${list.length ? list.map(a => `
+                  <tr>
+                    <td class="py-3 pr-3 font-semibold text-[var(--foreground)] max-w-xs">
+                      <div>${escapeHtml(a.title)}</div>
+                      <div class="font-normal text-[var(--muted-foreground)] mt-0.5">${escapeHtml(a.date)}</div>
+                    </td>
+                    <td class="py-3 px-2 text-[var(--muted-foreground)]">${escapeHtml(a.category)}</td>
+                    <td class="py-3 px-2 text-[var(--muted-foreground)]">${escapeHtml(a.author)}</td>
+                    <td class="py-3 px-2">${statusBadge(a.status)}</td>
+                    <td class="py-3 px-2 text-right font-mono">${a.views.toLocaleString('id-ID')}</td>
+                    <td class="py-3 pl-2 text-right whitespace-nowrap space-x-1.5">
+                      <button type="button" onclick="toggleArticleStatus(${a.id})" class="px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)] text-[var(--foreground)] font-medium">
+                        ${a.status === 'Terbit' ? 'Tarik' : 'Terbitkan'}
+                      </button>
+                      <button type="button" onclick="deleteArticle(${a.id})" class="px-2 py-1 rounded border border-[var(--error)]/30 text-[var(--error)] hover:bg-[var(--error)]/10 font-medium">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" class="py-8 text-center text-[var(--muted-foreground)]">Tidak ada artikel yang cocok.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModeration() {
+      const pending = adm.reports.filter(r => r.status === 'pending');
+      const resolved = adm.reports.filter(r => r.status !== 'pending');
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">Laporan Menunggu Tindakan (${pending.length})</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Dari tombol "Laporkan" pengguna</span>
+            </div>
+            ${pending.length ? pending.map(r => `
+              <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--error)]/15 text-[var(--error)] font-semibold">${escapeHtml(r.type)}</span>
+                    <span class="font-bold text-[var(--foreground)]">${escapeHtml(r.reason)}</span>
+                    <span class="text-[var(--muted-foreground)]">• ${escapeHtml(r.time)}</span>
+                  </div>
+                  <div class="text-[var(--foreground)]">${escapeHtml(r.target)}</div>
+                  <div class="text-[var(--muted-foreground)]">Dilaporkan oleh ${escapeHtml(r.reporter)}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="resolveReport('${r.id}', 'ignored')" class="h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:opacity-80 font-medium">Abaikan</button>
+                  <button type="button" onclick="resolveReport('${r.id}', 'removed')" class="h-8 px-3 rounded-lg bg-[var(--error)] text-white font-semibold hover:opacity-90" style="color: var(--primary-foreground);">Hapus Konten</button>
+                </div>
+              </div>
+            `).join('') : `
+              <div class="p-6 text-center rounded-xl bg-[var(--content)] text-xs text-[var(--muted-foreground)]">
+                Semua laporan sudah beres! Tidak ada antrean moderasi.
+              </div>
+            `}
+          </div>
+
+          ${resolved.length ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+              <h3 class="font-bold text-[var(--muted-foreground)]">Riwayat Selesai</h3>
+              ${resolved.map(r => `
+                <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-t border-[var(--border)]">
+                  <span><strong>${escapeHtml(r.type)}:</strong> ${escapeHtml(r.reason)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                    ${r.status === 'removed' ? 'Konten Dihapus' : 'Diabaikan'}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderUsers() {
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Daftar Pengguna (${adm.users.length} contoh)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Ubah peran untuk menunjuk Editor atau Kontributor</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[540px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2.5 pr-3 font-semibold">Pengguna</th>
+                  <th class="py-2.5 px-2 font-semibold">Peran</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Reputasi</th>
+                  <th class="py-2.5 px-2 font-semibold">Status</th>
+                  <th class="py-2.5 pl-2 font-semibold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${adm.users.map(u => `
+                  <tr>
+                    <td class="py-3 pr-3">
+                      <div class="font-semibold text-[var(--foreground)]">${escapeHtml(u.name)}</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(u.handle)} • ${escapeHtml(u.email)}</div>
+                    </td>
+                    <td class="py-3 px-2">
+                      <select onchange="changeUserRole('${u.id}', this.value)" class="h-8 px-2 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                        ${['Pembaca', 'Kontributor', 'Editor', 'Admin'].map(role => `<option ${u.role === role ? 'selected' : ''}>${role}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="py-3 px-2 text-right font-mono ${u.score < 0 ? 'text-[var(--error)]' : ''}">${u.score}</td>
+                    <td class="py-3 px-2">${statusBadge(u.status)}</td>
+                    <td class="py-3 pl-2 text-right">
+                      <button type="button" onclick="toggleUserStatus('${u.id}')" class="px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--content)] font-medium">
+                        ${u.status === 'Aktif' ? 'Batasi' : 'Aktifkan'}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      const toggleRow = (key, title, desc) => `
+        <div class="flex items-center justify-between gap-4 py-3 border-t border-[var(--border)]">
+          <div>
+            <div class="text-xs font-semibold text-[var(--foreground)]">${title}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${desc}</div>
+          </div>
+          <button type="button" onclick="toggleSetting('${key}')" aria-pressed="${adm.site[key]}"
+            class="w-11 h-6 rounded-full p-0.5 transition shrink-0 ${adm.site[key] ? 'bg-[var(--primary)]' : 'bg-[var(--content)] border border-[var(--border)]'}">
+            <span class="block w-5 h-5 rounded-full bg-[var(--card)] shadow transition-transform ${adm.site[key] ? 'translate-x-5' : 'translate-x-0'}"></span>
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Identitas & Aturan -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h2 class="text-sm font-bold">Identitas & Aturan Komunitas</h2>
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Nama Media</span>
+              <input type="text" value="${escapeHtml(adm.site.name)}" oninput="adm.site.name=this.value"
+                class="w-full h-9 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
+            </label>
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Slogan Singkat</span>
+              <input type="text" value="${escapeHtml(adm.site.tagline)}" oninput="adm.site.tagline=this.value"
+                class="w-full h-9 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
+            </label>
+            <div class="pt-1">
+              ${toggleRow('openSignup', 'Pendaftaran Akun Terbuka', 'Pengunjung boleh daftar sendiri memakai login Google.')}
+              ${toggleRow('allowComments', 'Izinkan Komentar Warga', 'Munculkan kolom diskusi di bawah artikel berita.')}
+              ${toggleRow('requireReview', 'Tahan Tulisan Warga untuk Review', 'Opini pengguna baru harus disetujui Editor sebelum tampil.')}
+            </div>
+          </div>
+
+          <!-- Koneksi Stack -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h2 class="text-sm font-bold">Status Koneksi Layanan</h2>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold">GitHub Repository</div>
+                  <div class="text-[var(--muted-foreground)] font-mono">akun-anda/perspektif-web</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-semibold">Terhubung</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold">Vercel Deployment</div>
+                  <div class="text-[var(--muted-foreground)] font-mono">perspektif.com (Hobby • Rp0)</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-semibold">Online</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold">Supabase Database & Auth</div>
+                  <div class="text-[var(--muted-foreground)] font-mono">PostgreSQL • Free Plan (Rp0)</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-semibold">Aktif</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold">Cloudflare Turnstile (Anti-Spam)</div>
+                  <div class="text-[var(--muted-foreground)]">Melindungi form daftar & komentar dari bot</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--warning)]/15 text-[var(--warning)] font-semibold">Opsional</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] pt-1">
+              Keamanan penting: akses ke halaman <strong>/admin</strong> dikunci lewat pemeriksaan peran (<code>role = 'admin'</code>) di Supabase agar pengguna biasa tidak bisa masuk.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function aRender() {
+      // Nav styling
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === adm.tab;
+        btn.className = `tab-btn w-full flex ${btn.dataset.tab === 'articles' || btn.dataset.tab === 'moderation' ? 'items-center justify-between gap-2' : 'items-center gap-2.5'} px-3 py-2 rounded-lg text-sm transition ${active ? 'bg-[var(--primary)]/12 text-[var(--primary)] font-bold' : 'text-[var(--foreground)] font-medium hover:bg-[var(--content)]'}`;
+      });
+      document.querySelectorAll('.tab-btn-m').forEach(btn => {
+        const active = btn.dataset.tab === adm.tab;
+        btn.className = `tab-btn-m px-3 py-1.5 rounded-full shrink-0 font-medium border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'}`;
+      });
+
+      document.getElementById('badgeArticles').textContent = adm.articles.length;
+      document.getElementById('badgeReports').textContent = adm.reports.filter(r => r.status === 'pending').length;
+
+      const meta = {
+        overview: { title: 'Ringkasan', sub: 'Gambaran kesehatan platform & kuota gratis dalam sekali lihat.' },
+        articles: { title: 'Artikel & Berita', sub: 'Tulis, tinjau, terbitkan, tarik, atau hapus konten.' },
+        moderation: { title: 'Moderasi & Laporan', sub: 'Jaga diskusi tetap bersih dari spam, hoaks, dan komentar kasar.' },
+        users: { title: 'Pengguna & Peran', sub: 'Kelola kontributor, editor, skor reputasi, dan pembatasan akun.' },
+        settings: { title: 'Pengaturan & Stack', sub: 'Identitas media, aturan komunitas, dan koneksi GitHub/Vercel/Supabase.' }
+      }[adm.tab];
+
+      document.getElementById('panelHeader').innerHTML = `
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight">${meta.title}</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${meta.sub}</p>
+        </div>
+        ${adm.tab === 'articles' ? `<button type="button" onclick="openEditor()" class="h-9 px-3.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">+ Tulis Berita</button>` : ''}
+      `;
+
+      const body = document.getElementById('panelBody');
+      if (adm.tab === 'overview') body.innerHTML = renderOverview();
+      else if (adm.tab === 'articles') body.innerHTML = renderArticles();
+      else if (adm.tab === 'moderation') body.innerHTML = renderModeration();
+      else if (adm.tab === 'users') body.innerHTML = renderUsers();
+      else if (adm.tab === 'settings') body.innerHTML = renderSettings();
+    }
+
+    aRender();
+  </script><script>
+// === ISI DUA BARIS INI (lihat PANDUAN.md). Kosong = mode demo ===
+const SUPABASE_URL = '';
+const SUPABASE_KEY = ''; // publishable / anon key. JANGAN service_role/secret!
+
+const db = SUPABASE_URL && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let user = null, staff = false;
+const known = [...state.posts];
+const today = () => new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const toPost = a => ({ id: a.id, type: a.type || 'berita', category: a.category, author: a.author, handle: '', initials: a.author.slice(0, 1), time: a.date, readTime: '2 mnt baca',
+  title: a.title, excerpt: a.excerpt || '', body: (a.content || a.excerpt || '').split('\n').filter(Boolean), thumbLabel: a.category.toUpperCase(), thumbColor: 'var(--chart-1)',
+  likes: 0, reposts: 0, liked: false, reposted: false, saved: false, featured: false, comments: [] });
+const refresh = () => { render(); aRender(); };
+
+function sync() {
+  if (db) return;
+  const titles = new Set(adm.articles.map(a => a.title));
+  const published = adm.articles.filter(a => a.status === 'Terbit').map(a => {
+    let p = known.find(x => x.title === a.title);
+    if (!p) known.push(p = toPost(a));
+    return p;
+  });
+  state.posts = [...published, ...state.posts.filter(p => !titles.has(p.title))];
+}
+
+async function load() {
+  const { data, error } = await db.from('posts').select('*').order('created_at', { ascending: false });
+  if (error) return showToast('Gagal memuat: ' + error.message);
+  const rows = data.map(r => ({ ...r, views: 0, comments: 0, date: new Date(r.created_at).toLocaleDateString('id-ID') }));
+  adm.articles = rows;
+  state.posts = rows.filter(r => r.status === 'Terbit').map(toPost);
+  refresh();
+}
+
+async function write(query, message) {
+  const { data, error } = await query.select();
+  if (error || !data.length) { aToast('Gagal: ' + (error ? error.message : 'tidak ada izin')); return false; }
+  await load(); aToast(message); return true;
+}
+
+async function saveArticle(e) {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const a = { title: val('edTitle'), category: val('edCategory'), status: val('edStatus'), excerpt: val('edExcerpt'), content: val('edContent'), author: 'Redaksi' };
+  if (!a.title) return;
+  const form = e.target;
+  if (db) { if (!await write(db.from('posts').insert({ ...a, type: 'berita' }), 'Tersimpan.')) return; }
+  else { adm.articles.unshift({ ...a, id: Date.now(), views: 0, comments: 0, date: today() }); sync(); aToast('Tersimpan (demo).'); }
+  form.reset(); closeEditor(); adm.tab = 'articles'; refresh();
+}
+
+function toggleArticleStatus(id) {
+  const a = adm.articles.find(x => x.id === id);
+  const status = a.status === 'Terbit' ? 'Draf' : 'Terbit';
+  if (db) return write(db.from('posts').update({ status }).eq('id', id), 'Status: ' + status);
+  a.status = status; sync(); refresh();
+}
+
+function deleteArticle(id) {
+  const a = adm.articles.find(x => x.id === id);
+  if (!confirm('Hapus permanen "' + a.title + '"?')) return;
+  if (db) return write(db.from('posts').delete().eq('id', id), 'Artikel dihapus.');
+  adm.articles = adm.articles.filter(x => x.id !== id);
+  state.posts = state.posts.filter(p => p.title !== a.title);
+  sync(); refresh();
+}
+
+function cari(value) {
+  adm.articleSearch = value; aRender();
+  const input = document.querySelector('#panelBody input[type=search]');
+  input.focus(); input.setSelectionRange(value.length, value.length);
+}
+
+function route() {
+  let admin = location.hash === '#admin';
+  if (admin && db && !staff) { admin = false; showToast('Halaman khusus redaksi. Masuk dulu dengan akun admin.'); }
+  document.getElementById('pub').hidden = admin;
+  document.getElementById('adm').hidden = !admin;
+  refresh();
+}
+window.addEventListener('hashchange', route);
+
+if (db) {
+  state.posts = []; adm.articles = [];
+  window.toggleAuth = async () => {
+    if (user) return db.auth.signOut();
+    const email = prompt('Email untuk menerima tautan masuk:');
+    if (!email) return;
+    const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin } });
+    showToast(error ? error.message : 'Cek email Anda.');
+  };
+  window.submitPost = async e => {
+    e.preventDefault();
+    if (!user) return showToast('Masuk dulu untuk menulis.');
+    const form = e.target, body = document.getElementById('postBody').value.trim();
+    const { error } = await db.from('posts').insert({ type: 'opini', status: 'Menunggu Review', category: document.getElementById('postCategory').value,
+      title: document.getElementById('postTitle').value.trim() || body.slice(0, 68), excerpt: body.slice(0, 140), content: body });
+    if (error) return showToast(error.message);
+    form.reset(); closeComposer(); showToast('Terkirim, menunggu review redaksi.');
+  };
+  db.auth.onAuthStateChange((_, session) => setTimeout(async () => {
+    user = session?.user || null; state.loggedIn = !!user;
+    staff = user ? !!(await db.rpc('is_staff')).data : false;
+    document.getElementById('authBtn').textContent = user ? 'Keluar' : 'Masuk';
+    await load(); route();
+  }));
+} else sync();
+route();
+</script></body></html>
